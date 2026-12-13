@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% from "_macros.html" import chart, empty, csrf, status_chip, pager %}
+{% set page_title = 'Application Tracker' %}
+{% block content %}
+<div class="page-head row row--between">
+  <div><h1>Application Tracker</h1><p>Keep every application, its status and your next follow-up in one place.</p></div>
+  <a class="btn" href="{{ url_for('applications.create') }}">Add application</a>
+</div>
+
+{% if not has_any %}
+  {% call empty('No applications tracked yet', 'Add an application manually, or open a job in Job Explorer and choose “Add to tracker”.') %}<a class="btn" href="{{ url_for('applications.create') }}">Add your first application</a>{% endcall %}
+{% else %}
+  <div class="figures">
+    <div class="figure"><span class="v">{{ summary.total }}</span><span class="l">Total applications</span></div>
+    {% for s in summary.by_status %}<div class="figure"><span class="v">{{ s.count }}</span><span class="l"><a href="{{ url_for('applications.tracker', status=s.status) }}">{{ s.status }}</a></span></div>{% endfor %}
+  </div>
+
+  <div class="grid grid-main">
+    <section class="panel">
+      <form class="filters" method="get" action="{{ url_for('applications.tracker') }}">
+        <div class="u-flex2"><label for="q">Search</label><input id="q" type="search" name="q" value="{{ q }}" maxlength="100" placeholder="Company, title or notes"></div>
+        <div><label for="status">Status</label><select id="status" name="status" data-autosubmit><option value="">All statuses</option>{% for s in APPLICATION_STATUSES %}<option value="{{ s }}" {% if s == status %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></div>
+        <div><label for="sort">Sort by</label><select id="sort" name="sort" data-autosubmit>
+          {% for key, label in (('follow_up','Follow-up date'),('applied','Application date'),('company','Company'),('title','Job title'),('status','Status'),('created','Date added')) %}<option value="{{ key }}" {% if key == sort %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+        <div><label for="dir">Order</label><select id="dir" name="dir" data-autosubmit><option value="asc" {% if direction == 'asc' %}selected{% endif %}>Ascending</option><option value="desc" {% if direction == 'desc' %}selected{% endif %}>Descending</option></select></div>
+        <button class="btn" type="submit">Apply</button>
+        {% if q or status or sort != 'follow_up' or direction == 'desc' %}<a class="btn btn--ghost" href="{{ url_for('applications.tracker') }}">Reset</a>{% endif %}
+      </form>
+      {% if pagination.items %}
+      <div class="table-wrap"><table>
+        <thead><tr><th>Company / role</th><th>Status</th><th>Applied</th><th>Follow-up</th><th></th></tr></thead>
+        <tbody>{% for a in pagination.items %}<tr>
+          <td class="title-cell"><a href="{{ url_for('applications.edit', app_id=a.id) }}">{{ a.job_title }}</a><div class="muted small">{{ a.company }}</div></td>
+          <td>
+            <form class="inline" method="post" action="{{ url_for('applications.set_status', app_id=a.id) }}">{{ csrf() }}
+              <input type="hidden" name="next" value="{{ request.full_path.rstrip('?') }}">
+              <label class="visually-hidden" for="st-{{ a.id }}">Status for {{ a.job_title }}</label>
+              <select id="st-{{ a.id }}" name="status" data-autosubmit>{% for s in APPLICATION_STATUSES %}<option value="{{ s }}" {% if s == a.status %}selected{% endif %}>{{ s }}</option>{% endfor %}</select>
+            </form></td>
+          <td class="small">{{ a.application_date.isoformat() if a.application_date else '—' }}</td>
+          <td class="small">{% if a.follow_up_date %}{{ a.follow_up_date.isoformat() }}{% if a.follow_up_date < today and a.status in ['Wishlist','Applied','Shortlisted','Interview'] %} <span class="chip chip--miss">Overdue</span>{% endif %}{% else %}—{% endif %}</td>
+          <td class="row">
+            <a class="btn btn--ghost btn--small" href="{{ url_for('applications.edit', app_id=a.id) }}">Edit</a>
+            <form class="inline" method="post" action="{{ url_for('applications.delete', app_id=a.id) }}" data-confirm="Delete this application?">{{ csrf() }}<button class="btn btn--danger btn--small" type="submit">Delete</button></form>
+          </td></tr>{% endfor %}</tbody>
+      </table></div>
+      {{ pager(pagination, 'applications.tracker', active) }}
+      <p class="sample u-mt-xs"><a href="{{ url_for('reports.download', slug='applications', **active) }}">Download these results as CSV</a></p>
+      {% else %}<p class="muted">No applications match your search or filter.</p>{% endif %}
+    </section>
+    <aside class="stack">
+      <section class="panel"><h2>Follow-ups</h2>
+        <dl class="facts"><dt>Overdue</dt><dd><strong>{{ summary.overdue }}</strong></dd><dt>Due in 7 days</dt><dd><strong>{{ summary.due_soon }}</strong></dd></dl>
+        {% if summary.overdue_items %}<h3 class="u-mt-xs">Overdue</h3><ul class="bar-list">{% for a in summary.overdue_items %}<li><a href="{{ url_for('applications.edit', app_id=a.id) }}">{{ a.job_title }}</a><span class="small muted">{{ a.company }}</span><span class="small">{{ a.follow_up_date.isoformat() }}</span></li>{% endfor %}</ul>{% endif %}
+        {% if summary.upcoming_items %}<h3 class="u-mt-xs">Coming up</h3><ul class="bar-list">{% for a in summary.upcoming_items %}<li><a href="{{ url_for('applications.edit', app_id=a.id) }}">{{ a.job_title }}</a><span class="small muted">{{ a.company }}</span><span class="small">{{ a.follow_up_date.isoformat() }}</span></li>{% endfor %}</ul>{% endif %}
+        <p class="sample u-mt-xs">Offered and Rejected applications are excluded.</p></section>
+      <section class="panel"><h2>By status</h2>{{ chart(chart_cfg, 'Bar chart of applications by status', 'chart-box--short') }}</section>
+    </aside>
+  </div>
+{% endif %}
+{% endblock %}

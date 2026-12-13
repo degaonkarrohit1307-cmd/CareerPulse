@@ -1,0 +1,791 @@
+{
+ "_comment": "Curated skill dictionary. Each entry: name, category, aliases (case-insensitive), optional case_sensitive_aliases (for short/ambiguous words such as RAG or ML). Set match_name=false when the skill name itself is an ordinary word (e.g. Go). Matching is whole-word; separators (space/hyphen) are interchangeable; a trailing 's' is optional. Extend this file or point SKILL_DICTIONARY_EXTRA at your own JSON file in the same shape. Categories: Programming, Backend, Frontend, Data Libraries, Analytics & BI, Data Engineering, Machine Learning, GenAI, Cloud, DevOps & Tools, Testing, Databases.",
+ "skills": [
+  {
+   "name": "Python",
+   "category": "Programming",
+   "aliases": [
+    "python",
+    "python3",
+    "python 3"
+   ]
+  },
+  {
+   "name": "Java",
+   "category": "Programming",
+   "aliases": [
+    "java",
+    "core java",
+    "java 8",
+    "java 11",
+    "java 17"
+   ]
+  },
+  {
+   "name": "C++",
+   "category": "Programming",
+   "aliases": [
+    "c++",
+    "cpp"
+   ]
+  },
+  {
+   "name": "C#",
+   "category": "Programming",
+   "aliases": [
+    "c#",
+    "c sharp"
+   ]
+  },
+  {
+   "name": "JavaScript",
+   "category": "Programming",
+   "aliases": [
+    "javascript",
+    "java script",
+    "ecmascript",
+    "es6"
+   ]
+  },
+  {
+   "name": "TypeScript",
+   "category": "Programming",
+   "aliases": [
+    "typescript"
+   ]
+  },
+  {
+   "name": "SQL",
+   "category": "Programming",
+   "aliases": [
+    "sql",
+    "structured query language"
+   ]
+  },
+  {
+   "name": "R",
+   "category": "Programming",
+   "aliases": [
+    "r programming",
+    "r language"
+   ],
+   "case_sensitive_aliases": [
+    "R"
+   ]
+  },
+  {
+   "name": "Scala",
+   "category": "Programming",
+   "aliases": [
+    "scala"
+   ]
+  },
+  {
+   "name": "Go",
+   "category": "Programming",
+   "aliases": [
+    "golang"
+   ],
+   "match_name": false
+  },
+  {
+   "name": "Bash / Shell",
+   "category": "Programming",
+   "aliases": [
+    "bash",
+    "shell scripting",
+    "shell script"
+   ]
+  },
+  {
+   "name": "Flask",
+   "category": "Backend",
+   "aliases": [
+    "flask"
+   ]
+  },
+  {
+   "name": "Django",
+   "category": "Backend",
+   "aliases": [
+    "django",
+    "django rest framework",
+    "drf"
+   ]
+  },
+  {
+   "name": "FastAPI",
+   "category": "Backend",
+   "aliases": [
+    "fastapi",
+    "fast api"
+   ]
+  },
+  {
+   "name": "REST API",
+   "category": "Backend",
+   "aliases": [
+    "rest api",
+    "restful api",
+    "restful web services",
+    "restful services",
+    "restful",
+    "rest apis"
+   ]
+  },
+  {
+   "name": "Spring Boot",
+   "category": "Backend",
+   "aliases": [
+    "spring boot",
+    "springboot",
+    "spring framework"
+   ]
+  },
+  {
+   "name": "Node.js",
+   "category": "Backend",
+   "aliases": [
+    "node.js",
+    "nodejs",
+    "node js",
+    "express.js",
+    "expressjs"
+   ]
+  },
+  {
+   "name": "GraphQL",
+   "category": "Backend",
+   "aliases": [
+    "graphql"
+   ]
+  },
+  {
+   "name": "Microservices",
+   "category": "Backend",
+   "aliases": [
+    "microservices",
+    "microservice architecture"
+   ]
+  },
+  {
+   "name": ".NET",
+   "category": "Backend",
+   "aliases": [
+    ".net",
+    "asp.net",
+    "dotnet",
+    ".net core"
+   ]
+  },
+  {
+   "name": "HTML",
+   "category": "Frontend",
+   "aliases": [
+    "html",
+    "html5"
+   ]
+  },
+  {
+   "name": "CSS",
+   "category": "Frontend",
+   "aliases": [
+    "css",
+    "css3",
+    "sass",
+    "scss"
+   ]
+  },
+  {
+   "name": "React",
+   "category": "Frontend",
+   "aliases": [
+    "react",
+    "react.js",
+    "reactjs"
+   ]
+  },
+  {
+   "name": "Angular",
+   "category": "Frontend",
+   "aliases": [
+    "angular",
+    "angularjs"
+   ]
+  },
+  {
+   "name": "Vue.js",
+   "category": "Frontend",
+   "aliases": [
+    "vue.js",
+    "vuejs",
+    "vue"
+   ]
+  },
+  {
+   "name": "Bootstrap",
+   "category": "Frontend",
+   "aliases": [
+    "bootstrap"
+   ]
+  },
+  {
+   "name": "Pandas",
+   "category": "Data Libraries",
+   "aliases": [
+    "pandas"
+   ]
+  },
+  {
+   "name": "NumPy",
+   "category": "Data Libraries",
+   "aliases": [
+    "numpy"
+   ]
+  },
+  {
+   "name": "Power BI",
+   "category": "Analytics & BI",
+   "aliases": [
+    "power bi",
+    "powerbi",
+    "microsoft power bi"
+   ]
+  },
+  {
+   "name": "Tableau",
+   "category": "Analytics & BI",
+   "aliases": [
+    "tableau"
+   ]
+  },
+  {
+   "name": "Excel",
+   "category": "Analytics & BI",
+   "aliases": [
+    "ms excel",
+    "microsoft excel",
+    "advanced excel",
+    "excel macros",
+    "vba"
+   ],
+   "case_sensitive_aliases": [
+    "Excel"
+   ]
+  },
+  {
+   "name": "Data Visualization",
+   "category": "Analytics & BI",
+   "aliases": [
+    "data visualization",
+    "data visualisation",
+    "data viz"
+   ]
+  },
+  {
+   "name": "Matplotlib",
+   "category": "Analytics & BI",
+   "aliases": [
+    "matplotlib"
+   ]
+  },
+  {
+   "name": "Seaborn",
+   "category": "Analytics & BI",
+   "aliases": [
+    "seaborn"
+   ]
+  },
+  {
+   "name": "Plotly",
+   "category": "Analytics & BI",
+   "aliases": [
+    "plotly"
+   ]
+  },
+  {
+   "name": "Statistics",
+   "category": "Analytics & BI",
+   "aliases": [
+    "statistics",
+    "statistical analysis",
+    "statistical modeling",
+    "statistical modelling",
+    "hypothesis testing"
+   ]
+  },
+  {
+   "name": "A/B Testing",
+   "category": "Analytics & BI",
+   "aliases": [
+    "a/b testing",
+    "a/b tests",
+    "ab testing",
+    "split testing"
+   ]
+  },
+  {
+   "name": "ETL",
+   "category": "Data Engineering",
+   "aliases": [
+    "etl",
+    "elt",
+    "etl pipelines",
+    "data pipelines"
+   ]
+  },
+  {
+   "name": "Apache Spark",
+   "category": "Data Engineering",
+   "aliases": [
+    "apache spark",
+    "pyspark"
+   ],
+   "case_sensitive_aliases": [
+    "Spark"
+   ]
+  },
+  {
+   "name": "Apache Airflow",
+   "category": "Data Engineering",
+   "aliases": [
+    "apache airflow",
+    "airflow"
+   ]
+  },
+  {
+   "name": "Apache Kafka",
+   "category": "Data Engineering",
+   "aliases": [
+    "apache kafka",
+    "kafka"
+   ]
+  },
+  {
+   "name": "dbt",
+   "category": "Data Engineering",
+   "aliases": [],
+   "case_sensitive_aliases": [
+    "dbt"
+   ]
+  },
+  {
+   "name": "Snowflake",
+   "category": "Data Engineering",
+   "aliases": [
+    "snowflake"
+   ]
+  },
+  {
+   "name": "Data Warehousing",
+   "category": "Data Engineering",
+   "aliases": [
+    "data warehouse",
+    "data warehousing",
+    "data warehouses"
+   ]
+  },
+  {
+   "name": "Hadoop",
+   "category": "Data Engineering",
+   "aliases": [
+    "hadoop",
+    "hdfs"
+   ]
+  },
+  {
+   "name": "Machine Learning",
+   "category": "Machine Learning",
+   "aliases": [
+    "machine learning"
+   ],
+   "case_sensitive_aliases": [
+    "ML"
+   ]
+  },
+  {
+   "name": "Scikit-learn",
+   "category": "Machine Learning",
+   "aliases": [
+    "scikit-learn",
+    "scikit learn",
+    "sklearn"
+   ]
+  },
+  {
+   "name": "Regression",
+   "category": "Machine Learning",
+   "aliases": [
+    "regression",
+    "linear regression",
+    "logistic regression"
+   ]
+  },
+  {
+   "name": "Classification",
+   "category": "Machine Learning",
+   "aliases": [
+    "classification",
+    "classifiers"
+   ]
+  },
+  {
+   "name": "Clustering",
+   "category": "Machine Learning",
+   "aliases": [
+    "clustering",
+    "k-means",
+    "kmeans"
+   ]
+  },
+  {
+   "name": "NLP",
+   "category": "Machine Learning",
+   "aliases": [
+    "nlp",
+    "natural language processing",
+    "text mining"
+   ]
+  },
+  {
+   "name": "Deep Learning",
+   "category": "Machine Learning",
+   "aliases": [
+    "deep learning",
+    "neural networks",
+    "neural network"
+   ]
+  },
+  {
+   "name": "TensorFlow",
+   "category": "Machine Learning",
+   "aliases": [
+    "tensorflow",
+    "tf.keras"
+   ]
+  },
+  {
+   "name": "PyTorch",
+   "category": "Machine Learning",
+   "aliases": [
+    "pytorch"
+   ]
+  },
+  {
+   "name": "Keras",
+   "category": "Machine Learning",
+   "aliases": [
+    "keras"
+   ]
+  },
+  {
+   "name": "Computer Vision",
+   "category": "Machine Learning",
+   "aliases": [
+    "computer vision",
+    "opencv",
+    "image recognition"
+   ]
+  },
+  {
+   "name": "Feature Engineering",
+   "category": "Machine Learning",
+   "aliases": [
+    "feature engineering",
+    "feature selection"
+   ]
+  },
+  {
+   "name": "Time Series",
+   "category": "Machine Learning",
+   "aliases": [
+    "time series",
+    "time-series forecasting"
+   ]
+  },
+  {
+   "name": "XGBoost",
+   "category": "Machine Learning",
+   "aliases": [
+    "xgboost",
+    "lightgbm",
+    "gradient boosting"
+   ]
+  },
+  {
+   "name": "MLOps",
+   "category": "Machine Learning",
+   "aliases": [
+    "mlops",
+    "model deployment",
+    "mlflow"
+   ]
+  },
+  {
+   "name": "LLM",
+   "category": "GenAI",
+   "aliases": [
+    "llm",
+    "llms",
+    "large language model",
+    "large language models"
+   ]
+  },
+  {
+   "name": "Generative AI",
+   "category": "GenAI",
+   "aliases": [
+    "generative ai",
+    "gen ai",
+    "genai"
+   ]
+  },
+  {
+   "name": "RAG",
+   "category": "GenAI",
+   "aliases": [
+    "retrieval augmented generation",
+    "retrieval-augmented generation"
+   ],
+   "case_sensitive_aliases": [
+    "RAG"
+   ]
+  },
+  {
+   "name": "LangChain",
+   "category": "GenAI",
+   "aliases": [
+    "langchain",
+    "lang chain",
+    "llamaindex",
+    "llama index"
+   ]
+  },
+  {
+   "name": "Transformers",
+   "category": "GenAI",
+   "aliases": [
+    "transformers",
+    "transformer models",
+    "bert",
+    "attention mechanism"
+   ]
+  },
+  {
+   "name": "Prompt Engineering",
+   "category": "GenAI",
+   "aliases": [
+    "prompt engineering",
+    "prompt design"
+   ]
+  },
+  {
+   "name": "Hugging Face",
+   "category": "GenAI",
+   "aliases": [
+    "hugging face",
+    "huggingface"
+   ]
+  },
+  {
+   "name": "Vector Databases",
+   "category": "GenAI",
+   "aliases": [
+    "vector database",
+    "vector databases",
+    "vector db",
+    "vector store",
+    "faiss",
+    "pinecone"
+   ]
+  },
+  {
+   "name": "AWS",
+   "category": "Cloud",
+   "aliases": [
+    "aws",
+    "amazon web services",
+    "ec2",
+    "s3",
+    "sagemaker"
+   ]
+  },
+  {
+   "name": "Azure",
+   "category": "Cloud",
+   "aliases": [
+    "azure",
+    "microsoft azure"
+   ]
+  },
+  {
+   "name": "GCP",
+   "category": "Cloud",
+   "aliases": [
+    "gcp",
+    "google cloud",
+    "google cloud platform",
+    "bigquery"
+   ]
+  },
+  {
+   "name": "Docker",
+   "category": "DevOps & Tools",
+   "aliases": [
+    "docker",
+    "containerization",
+    "containerisation"
+   ]
+  },
+  {
+   "name": "Kubernetes",
+   "category": "DevOps & Tools",
+   "aliases": [
+    "kubernetes",
+    "k8s"
+   ]
+  },
+  {
+   "name": "Git",
+   "category": "DevOps & Tools",
+   "aliases": [
+    "git",
+    "version control"
+   ]
+  },
+  {
+   "name": "GitHub",
+   "category": "DevOps & Tools",
+   "aliases": [
+    "github",
+    "git hub",
+    "github actions"
+   ]
+  },
+  {
+   "name": "CI/CD",
+   "category": "DevOps & Tools",
+   "aliases": [
+    "ci/cd",
+    "cicd",
+    "ci cd",
+    "continuous integration",
+    "continuous delivery",
+    "jenkins"
+   ]
+  },
+  {
+   "name": "Linux",
+   "category": "DevOps & Tools",
+   "aliases": [
+    "linux",
+    "unix"
+   ]
+  },
+  {
+   "name": "Terraform",
+   "category": "DevOps & Tools",
+   "aliases": [
+    "terraform",
+    "infrastructure as code"
+   ]
+  },
+  {
+   "name": "Jira",
+   "category": "DevOps & Tools",
+   "aliases": [
+    "jira"
+   ]
+  },
+  {
+   "name": "Pytest",
+   "category": "Testing",
+   "aliases": [
+    "pytest"
+   ]
+  },
+  {
+   "name": "Unit Testing",
+   "category": "Testing",
+   "aliases": [
+    "unit testing",
+    "unit tests",
+    "test driven development",
+    "tdd"
+   ]
+  },
+  {
+   "name": "PostgreSQL",
+   "category": "Databases",
+   "aliases": [
+    "postgresql",
+    "postgres",
+    "psql"
+   ]
+  },
+  {
+   "name": "MySQL",
+   "category": "Databases",
+   "aliases": [
+    "mysql",
+    "mariadb"
+   ]
+  },
+  {
+   "name": "MongoDB",
+   "category": "Databases",
+   "aliases": [
+    "mongodb",
+    "mongo db"
+   ]
+  },
+  {
+   "name": "SQLite",
+   "category": "Databases",
+   "aliases": [
+    "sqlite"
+   ]
+  },
+  {
+   "name": "Redis",
+   "category": "Databases",
+   "aliases": [
+    "redis"
+   ]
+  },
+  {
+   "name": "SQL Server",
+   "category": "Databases",
+   "aliases": [
+    "sql server",
+    "mssql",
+    "ms sql",
+    "t-sql",
+    "tsql"
+   ]
+  },
+  {
+   "name": "Oracle",
+   "category": "Databases",
+   "aliases": [
+    "oracle db",
+    "oracle database",
+    "pl/sql"
+   ]
+  },
+  {
+   "name": "NoSQL",
+   "category": "Databases",
+   "aliases": [
+    "nosql"
+   ]
+  },
+  {
+   "name": "SQLAlchemy",
+   "category": "Backend",
+   "aliases": [
+    "sqlalchemy"
+   ]
+  }
+ ]
+}

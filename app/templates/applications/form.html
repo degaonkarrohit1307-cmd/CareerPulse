@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field, csrf %}
+{% set page_title = 'New application' if mode == 'new' else 'Edit application' %}
+{% block content %}
+<p class="small"><a href="{{ url_for('applications.tracker') }}">&larr; Back to tracker</a></p>
+<div class="page-head"><h1>{{ 'Add application' if mode == 'new' else 'Edit application' }}</h1></div>
+<section class="u-narrow panel">
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    <div class="grid grid-2">
+      {{ field(form.company) }}{{ field(form.job_title) }}
+      {{ field(form.status) }}{{ field(form.job_url, placeholder='https://…') }}
+      {{ field(form.application_date) }}{{ field(form.follow_up_date) }}
+    </div>
+    {{ field(form.notes, rows=5) }}
+    <div class="row"><button class="btn" type="submit" data-loading="Saving…">{{ form.submit.label.text }}</button><a class="btn btn--ghost" href="{{ url_for('applications.tracker') }}">Cancel</a></div>
+  </form>
+  {% if mode == 'edit' %}
+  <form class="u-mt" method="post" action="{{ url_for('applications.delete', app_id=application.id) }}" data-confirm="Delete this application? This cannot be undone.">{{ csrf() }}<button class="btn btn--danger" type="submit">Delete application</button></form>
+  {% endif %}
+</section>
+{% endblock %}

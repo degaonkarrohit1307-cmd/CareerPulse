@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% from "_macros.html" import empty, skill_chips, pager, select_filter, csrf %}
+{% set page_title = 'Job Explorer' %}
+{% block content %}
+<div class="page-head"><h1>Job Explorer</h1><p>Search and filter the imported postings. Open one to see the full description and the skills extracted from it.</p></div>
+<form class="filters panel" method="get" action="{{ url_for('jobs.explorer') }}">
+  <div class="u-flex2"><label for="f-q">Search</label><input id="f-q" type="search" name="q" value="{{ filters.q }}" maxlength="100" placeholder="Title, company or description"></div>
+  {{ select_filter('role', 'Role', options.roles, filters.role) }}
+  {{ select_filter('location', 'Location', options.locations, filters.location) }}
+  {{ select_filter('experience', 'Experience', options.experience, filters.experience) }}
+  {{ select_filter('employment', 'Type', options.employment, filters.employment) }}
+  {{ select_filter('skill', 'Skill', skill_names, filters.skill, counted=False) }}
+  <div><label for="f-source">Data source</label><select id="f-source" name="source"><option value="">All data</option><option value="real" {% if filters.source == 'real' %}selected{% endif %}>My imports only</option><option value="demo" {% if filters.source == 'demo' %}selected{% endif %}>Synthetic demo only</option></select></div>
+  <button class="btn" type="submit">Apply</button>
+  {% if filters.values()|select|list %}<a class="btn btn--ghost" href="{{ url_for('jobs.explorer') }}">Clear</a>{% endif %}
+</form>
+{% set active = {} %}{% for k, v in filters.items() %}{% if v %}{% set _ = active.update({k: v}) %}{% endif %}{% endfor %}
+{% if pagination.total == 0 %}
+  {% if active %}
+    {% call empty('No postings match these filters', 'Try removing a filter or searching for a different word.') %}<a class="btn btn--ghost" href="{{ url_for('jobs.explorer') }}">Clear filters</a>{% endcall %}
+  {% else %}
+    {% call empty('No postings imported yet', 'Upload a CSV or load the synthetic demo dataset from Settings / Data Import.') %}<a class="btn" href="{{ url_for('settings.index') }}">Go to data import</a>{% endcall %}
+  {% endif %}
+{% else %}
+  <p class="muted small">{{ pagination.total }} posting{{ '' if pagination.total == 1 else 's' }} found.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Job</th><th>Location</th><th>Level</th><th>Required skills</th><th>Posted</th></tr></thead>
+      <tbody>
+      {% for job in pagination.items %}
+        <tr>
+          <td class="title-cell"><a href="{{ url_for('jobs.detail', job_id=job.id) }}">{{ job.title }}</a>
+            <div class="small muted">{{ job.company }}{% if job.is_demo %} <span class="chip chip--demo">Demo</span>{% endif %}</div></td>
+          <td>{{ job.location or 'Not specified' }}</td>
+          <td>{{ job.experience_level }}</td>
+          <td>{{ skill_chips(job.skill_links|rejectattr('is_optional')|map(attribute='skill.name')|sort|list, 5) }}</td>
+          <td class="small">{{ job.posting_date.isoformat() if job.posting_date else '—' }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {{ pager(pagination, 'jobs.explorer', active) }}
+{% endif %}
+{% endblock %}

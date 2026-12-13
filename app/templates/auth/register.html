@@ -1,0 +1,16 @@
+{% extends "auth/auth_base.html" %}
+{% from "_macros.html" import field %}
+{% block title %}Create account{% endblock %}
+{% block content %}
+<h1>Create your account</h1>
+<form method="post" novalidate>
+  {{ form.hidden_tag() }}
+  {{ field(form.name, autocomplete='name') }}
+  {{ field(form.email, autocomplete='email') }}
+  {{ field(form.password, autocomplete='new-password') }}
+  <p class="hint small muted">At least 10 characters, with a letter and a number.</p>
+  {{ field(form.confirm, autocomplete='new-password') }}
+  <button class="btn btn--block" type="submit" data-loading="Creating…">{{ form.submit.label.text }}</button>
+</form>
+<p class="u-mt-s small">Already registered? <a href="{{ url_for('auth.login') }}">Sign in</a></p>
+{% endblock %}

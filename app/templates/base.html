@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ page_title|default('CareerPulse') }}{% endblock %} · CareerPulse</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 22'%3E%3Cpath d='M1 12h8l4-9 6 17 4-8h10' fill='none' stroke='%231d5fd0' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body>
+{% set ep = request.blueprint or '' %}
+{% macro nav_item(blueprint, endpoint, label) -%}
+  <li><a href="{{ url_for(endpoint) }}" {% if ep == blueprint %}aria-current="page"{% endif %}>{{ label }}</a></li>
+{%- endmacro %}
+<div class="topbar">
+  <a class="brand" href="{{ url_for('dashboard.index') }}">CareerPulse</a>
+  <button class="btn btn--ghost btn--small" type="button" data-nav-toggle aria-controls="sidebar" aria-expanded="false">Menu</button>
+</div>
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="{{ url_for('dashboard.index') }}" aria-label="CareerPulse home">
+      <svg viewBox="0 0 34 22" aria-hidden="true"><path d="M1 12h8l4-9 6 17 4-8h10" fill="none" stroke="#1d5fd0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      CareerPulse
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        {{ nav_item('dashboard', 'dashboard.index', 'Dashboard') }}
+        {{ nav_item('jobs', 'jobs.explorer', 'Job Explorer') }}
+        {{ nav_item('skills', 'skills.intelligence', 'Skill Intelligence') }}
+        {{ nav_item('matcher', 'matcher.career_matcher', 'Career Matcher') }}
+        {{ nav_item('applications', 'applications.tracker', 'Application Tracker') }}
+        {{ nav_item('reports', 'reports.index', 'Reports') }}
+        {{ nav_item('settings', 'settings.index', 'Settings / Data Import') }}
+      </ul>
+    </nav>
+    <div class="sidebar-foot">
+      {{ total_job_count }} posting{{ '' if total_job_count == 1 else 's' }}{% if demo_job_count %} ({{ demo_job_count }} synthetic demo){% endif %}
+      {% if current_user.is_authenticated %}
+      <div class="usermenu">
+        <span class="who">{{ current_user.display_name }}</span>
+        <a href="{{ url_for('auth.account') }}">Account &amp; API token</a>
+        <form method="post" action="{{ url_for('auth.logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn--link" type="submit">Sign out</button></form>
+      </div>{% endif %}
+    </div>
+  </aside>
+  <main class="main" id="content">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+      <div class="flashes" role="status">
+        {% for category, message in messages %}
+          <div class="flash flash--{{ category if category in ('success','error','warning','info') else 'info' }}">
+            <span>{{ message }}</span><button type="button" data-dismiss aria-label="Dismiss message">&times;</button>
+          </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+    {% endwith %}
+    {% if demo_job_count and not hide_demo_banner %}
+      <div class="banner" role="note">
+        <strong>Demonstration data.</strong>
+        <span>{% if demo_job_count == total_job_count %}All {{ total_job_count }} postings are synthetic examples generated for this demo.{% else %}{{ demo_job_count }} of {{ total_job_count }} postings are synthetic examples generated for this demo.{% endif %}
+        They are not real vacancies and any patterns in them are not real hiring trends.
+        <a href="{{ url_for('settings.index') }}">Manage data</a></span>
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+<script src="{{ url_for('static', filename='vendor/chart.umd.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>

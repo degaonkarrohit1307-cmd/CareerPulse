@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% from "_macros.html" import chart, empty, select_filter, sample, filter_bar %}
+{% set page_title = 'Skill Intelligence' %}
+
+{% macro matrix(m, title, note=None) %}
+  <section class="panel">
+    <div class="panel-head"><h2>{{ title }}</h2><span class="sample">Cells show the % of postings in each group that mention the skill.</span></div>
+    {% if m.groups %}
+    <div class="table-wrap"><table class="heat">
+      <thead><tr><th>Skill</th>{% for g in m.groups %}<th class="num">{{ g.name }}<br><span class="muted small">{{ g.n_jobs }} posting{{ '' if g.n_jobs == 1 else 's' }}</span></th>{% endfor %}</tr></thead>
+      <tbody>{% for r in m.rows %}<tr><td><strong>{{ r.skill }}</strong></td>
+        {% for c in r.cells %}<td class="cell heat-{{ c.level }}" title="{{ c.count }} posting(s)">{{ c.pct }}%</td>{% endfor %}</tr>{% endfor %}</tbody>
+    </table></div>
+    {% if note %}<p class="sample u-mt-xs">{{ note }}</p>{% endif %}
+    {% else %}<p class="muted">Not enough data: no postings with a known value for this grouping match the current filters.</p>{% endif %}
+  </section>
+{% endmacro %}
+
+{% block content %}
+<div class="page-head"><h1>Skill Intelligence</h1><p>Explore which skills employers ask for, calculated only from the postings you imported. Filters apply to every section on this page.</p></div>
+
+{{ filter_bar(filters, options, url_for('skills.intelligence')) }}
+
+{% if top.n_jobs == 0 %}
+  {% call empty('No postings match', 'Import data, or relax the filters above.') %}<a class="btn" href="{{ url_for('settings.index') }}">Go to data import</a>{% endcall %}
+{% else %}
+  <p class="muted">Showing <strong>{{ top.n_jobs }}</strong> posting{{ '' if top.n_jobs == 1 else 's' }} ({{ filters.describe() }}); {{ top.n_with_skills }} of them have at least one required skill. Statistics count required skills; “nice to have” mentions are shown separately.</p>
+  {% if top.note %}<div class="flash flash--warning">{{ top.note }}</div>{% endif %}
+
+  <div class="grid grid-main">
+    <section class="panel">
+      <h2>Top required skills</h2>
+      {% if top['items'] %}{{ chart(chart_cfg, 'Bar chart of top requested skills', 'chart-box--tall') }}{% else %}<p class="muted">No skills were extracted for these postings.</p>{% endif %}
+      {{ sample(top.n_jobs) }}
+    </section>
+    <section class="panel">
+      <h2>Skill table</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Skill</th><th class="num">Required in</th><th class="num">Share</th><th class="num">Also nice-to-have</th></tr></thead>
+        <tbody>{% for s in top['items'] %}<tr><td>{{ s.skill }}<div class="muted small">{{ s.category }}</div></td><td class="num">{{ s.count }}</td><td class="num">{{ s.pct }}%</td><td class="num">{{ s.optional_count or "–" }}</td></tr>{% endfor %}</tbody>
+      </table></div>
+    </section>
+  </div>
+
+  <div class="stack u-mt">
+    <section class="panel">
+      <div class="panel-head"><h2>Skill combinations</h2><span class="sample">Pairs that appear together in at least {{ combos.min_count }} postings.</span></div>
+      {% if combos['items'] %}
+      <div class="table-wrap"><table>
+        <thead><tr><th>Skills requested together</th><th class="num">Postings</th><th class="num">Share of postings</th></tr></thead>
+        <tbody>{% for c in combos['items'] %}<tr><td>{{ c.a }} <span class="muted">+</span> {{ c.b }}</td><td class="num">{{ c.count }}</td><td class="num">{{ c.pct }}%</td></tr>{% endfor %}</tbody>
+      </table></div>
+      {% else %}<p class="muted">No pair of skills appears together in {{ combos.min_count }} or more of the {{ combos.n_jobs }} matching postings.</p>{% endif %}
+    </section>
+
+    {{ matrix(by_role, 'Skill frequency by job role') }}
+    {{ matrix(by_location, 'Skill frequency by location', 'Postings without a location are left out of this table.') }}
+    {{ matrix(by_experience, 'Skill demand by experience level', 'Postings without an experience level are left out of this table.') }}
+    {{ matrix(by_employment, 'Skill demand by employment type', 'Postings without an employment type are left out of this table.') }}
+
+    <section class="panel">
+      <h2>Compare two job categories</h2>
+      <form class="filters" method="get" action="{{ url_for('skills.intelligence') }}">
+        {% for k, v in filters.as_args().items() %}{% if v %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endif %}{% endfor %}
+        {{ select_filter('compare_a', 'Category A', options.roles, compare_a, 'Choose…') }}
+        {{ select_filter('compare_b', 'Category B', options.roles, compare_b, 'Choose…') }}
+        <button class="btn" type="submit">Compare</button>
+      </form>
+      {% if compare %}
+        <p class="muted">A: <strong>{{ compare.role_a }}</strong> ({{ compare.n_a }} posting{{ '' if compare.n_a == 1 else 's' }}) &nbsp;·&nbsp; B: <strong>{{ compare.role_b }}</strong> ({{ compare.n_b }} posting{{ '' if compare.n_b == 1 else 's' }})</p>
+        {% if compare.rows %}
+        <div class="table-wrap"><table>
+          <thead><tr><th>Skill</th><th class="num">% of A</th><th class="num">% of B</th><th class="num">Difference (A − B)</th></tr></thead>
+          <tbody>{% for r in compare.rows %}<tr><td>{{ r.skill }}</td><td class="num">{{ r.pct_a }}%</td><td class="num">{{ r.pct_b }}%</td><td class="num">{{ '+' if r.diff > 0 }}{{ r.diff }}</td></tr>{% endfor %}</tbody>
+        </table></div>
+        {% else %}<p class="muted">Neither category has extracted skills under the current filters.</p>{% endif %}
+        {% if compare.n_a < 5 or compare.n_b < 5 %}<p class="sample">One group has fewer than 5 postings, so differences may be noise.</p>{% endif %}
+      {% else %}<p class="muted small">Pick two role categories to see which skills each one asks for.</p>{% endif %}
+    </section>
+  </div>
+{% endif %}
+{% endblock %}

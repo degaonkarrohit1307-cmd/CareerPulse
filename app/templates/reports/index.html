@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% set page_title = 'Reports' %}
+{% block content %}
+<div class="page-head"><h1>Reports</h1><p>View a report on screen or download it as CSV. Every number is calculated from your imported data and tracked applications.</p></div>
+<div class="report-cards">
+  {% for slug, (title, text) in slugs.items() %}
+  <section class="panel"><h2>{{ title }}</h2><p>{{ text }}</p>
+    <div class="row"><a class="btn" href="{{ url_for('reports.view', slug=slug) }}">View report</a><a class="btn btn--ghost" href="{{ url_for('reports.download', slug=slug) }}">Download CSV</a></div></section>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf %}
+{% set page_title = job.title %}
+{% block content %}
+<p class="small"><a href="{{ url_for('jobs.explorer') }}">&larr; Back to Job Explorer</a></p>
+<div class="page-head">
+  <h1>{{ job.title }}</h1>
+  <p>{{ job.company }}{% if job.location %} · {{ job.location }}{% endif %}</p>
+  <div class="u-mt-xs chips">
+    {% if job.is_demo %}<span class="chip chip--demo">Synthetic demo posting</span>{% endif %}
+    <span class="chip chip--blue">{{ job.role_category }}</span><span class="chip">{{ job.experience_level }}</span><span class="chip">{{ job.employment_type }}</span>
+  </div>
+</div>
+<div class="grid grid-main">
+  <div class="stack">
+    <section class="panel">
+      <h2>Description</h2>
+      {% if job.description %}<div class="description">{{ job.description }}</div>{% else %}<p class="muted">This posting has no description. Skills can only come from the skills column.</p>{% endif %}
+    </section>
+    <section class="panel">
+      <h2>Extracted skills</h2>
+      {% if links %}
+      <div class="table-wrap"><table>
+        <thead><tr><th>Skill</th><th>Category</th><th>Requirement</th><th>Found in</th><th>Matched text</th></tr></thead>
+        <tbody>{% for l in links %}<tr><td><strong>{{ l.skill.name }}</strong></td><td>{{ l.skill.category }}</td><td>{{ 'Nice to have' if l.is_optional else 'Required' }}</td>
+          <td>{{ {'description':'Description','listed':'Skills column','both':'Both'}[l.source] }}</td><td class="small">{{ l.matched_text }}</td></tr>{% endfor %}</tbody>
+      </table></div>
+      {% else %}<p class="muted">No skills were found in this posting.</p>{% endif %}
+      <p class="u-mt-xs sample">Skills are found by matching a curated dictionary (with aliases) against the title and description, plus any skills listed in the CSV. This is not a trained model and it can miss skills that are not in the dictionary. Simple rules drop negated mentions (“no Java”) and mark “nice to have” skills as optional; these rules are not perfect.</p>
+    </section>
+  </div>
+  <aside class="stack">
+    <section class="panel">
+      <h2>Details</h2>
+      <dl class="facts">
+        <dt>Company</dt><dd>{{ job.company }}</dd>
+        <dt>Location</dt><dd>{{ job.location or 'Not specified' }}</dd>
+        <dt>Level</dt><dd>{{ job.experience_level }}</dd>
+        <dt>Type</dt><dd>{{ job.employment_type }}</dd>
+        <dt>Salary</dt><dd>{{ job.salary_text or 'Not specified' }}</dd>
+        <dt>Posted</dt><dd>{{ job.posting_date.isoformat() if job.posting_date else 'Not specified' }}</dd>
+        <dt>Source</dt><dd>{% if job.source_url %}<a href="{{ job.source_url }}" target="_blank" rel="noopener noreferrer nofollow">Open source link</a>{% else %}Not specified{% endif %}</dd>
+      </dl>
+    </section>
+    <section class="panel">
+      <h2>Track this job</h2>
+      {% if tracked_id %}
+        <p>This posting is already in your tracker.</p><a class="btn btn--ghost" href="{{ url_for('applications.edit', app_id=tracked_id) }}">Open application</a>
+      {% else %}
+        <p class="muted small">Adds it to the Application Tracker as Wishlist.</p>
+        <form method="post" action="{{ url_for('jobs.track', job_id=job.id) }}">{{ csrf() }}<button class="btn" type="submit" data-loading="Adding…">Add to tracker</button></form>
+      {% endif %}
+    </section>
+  </aside>
+</div>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% set page_title = title %}
+{% set hide_demo_banner = true %}
+{% block content %}
+<div class="error-page"><div class="code">{{ code }}</div><h1>{{ title }}</h1><p>{{ message }}</p>
+<a class="btn" href="{{ url_for('dashboard.index') }}">Back to dashboard</a></div>
+{% endblock %}

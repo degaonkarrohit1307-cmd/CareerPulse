@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf, field %}
+{% set page_title = 'Settings / Data Import' %}
+{% block content %}
+<div class="page-head"><h1>Settings / Data Import</h1><p>Bring in your own job postings from CSV, or explore the app with clearly labelled synthetic data. Nothing is scraped from job sites.</p></div>
+
+<div class="grid grid-2">
+  <section class="panel">
+    <h2>Import a CSV</h2>
+    <form method="post" action="{{ url_for('settings.import_preview') }}" enctype="multipart/form-data" novalidate>
+      {{ upload_form.hidden_tag() }}
+      <div class="field"><label for="{{ upload_form.file.id }}">{{ upload_form.file.label.text }}</label>{{ upload_form.file(accept='.csv,text/csv') }}
+        {% for e in upload_form.file.errors %}<div class="field-error">{{ e }}</div>{% endfor %}
+        <div class="hint">Up to {{ max_mb }} MB and {{ max_rows }} rows. You will see a preview before anything is saved.</div></div>
+      <div class="row"><button class="btn" type="submit" data-loading="Checking file…">Upload and preview</button>
+        <a class="btn btn--ghost" href="{{ url_for('settings.template_csv') }}">Download CSV template</a></div>
+    </form>
+  </section>
+  <section class="panel">
+    <h2>Demonstration data</h2>
+    <p>A set of <strong>40 synthetic postings</strong> with invented companies. They exist only to show how the app works, and every place they appear is labelled.</p>
+    <div class="row">
+      <form method="post" action="{{ url_for('settings.load_demo') }}">{{ csrf() }}<button class="btn" type="submit" data-loading="Loading…">Load demo data</button></form>
+      {% if demo_job_count %}<form method="post" action="{{ url_for('settings.remove_demo') }}" data-confirm="Remove all demonstration postings? Your own imports are kept.">{{ csrf() }}<button class="btn btn--danger" type="submit">Remove demo data</button></form>{% endif %}
+    </div>
+  </section>
+</div>
+
+<section class="panel u-mt">
+  <h2>CSV format</h2>
+  <p>The first row must be a header. <strong>{{ required|join(' and ') }}</strong> are required; everything else is optional and can be blank. Common header variants (e.g. <code>title</code>, <code>employer</code>, <code>skills</code>) are recognised.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Column</th><th>Notes</th><th>Also accepted as</th></tr></thead>
+    <tbody>
+      {% set notes = {'job_title':'Required. Used to assign a role category.','company':'Required.','location':'City, country or “Remote”.','job_description':'Free text. Skills are extracted from it.','required_skills':'Comma-separated list; combined with skills found in the description.','experience_level':'Entry, Mid, Senior, Lead, or years such as “3-5 years”.','employment_type':'Full-time, Part-time, Contract, Internship, Freelance.','salary_range':'Free text, shown as entered.','posting_date':'YYYY-MM-DD preferred. Invalid dates are left empty.','source_url':'Must start with http:// or https://.'} %}
+      {% for c in columns %}<tr><td><code>{{ c }}</code>{% if c in required %} <span class="chip chip--blue">required</span>{% endif %}</td><td>{{ notes[c] }}</td><td class="small muted">{{ aliases[c][1:]|join(', ') }}</td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+  <p class="sample u-mt-xs">Rows that repeat an existing title + company + location are skipped as duplicates.</p>
+</section>
+
+<div class="grid grid-2 u-mt">
+  <section class="panel">
+    <h2>Skill dictionary</h2>
+    <p>{{ dictionary_size }} skills with aliases are defined in <code>app/services/skill_dictionary.json</code>. After editing it (or adding a file via <code>SKILL_DICTIONARY_EXTRA</code>), re-run extraction on your stored postings.</p>
+    <form method="post" action="{{ url_for('settings.reextract') }}">{{ csrf() }}<button class="btn btn--ghost" type="submit" data-loading="Re-extracting…">Re-extract skills for all postings</button></form>
+  </section>
+  <section class="panel">
+    <h2>Import history</h2>
+    {% if batches %}
+    <div class="table-wrap"><table>
+      <thead><tr><th>File</th><th class="num">Imported</th><th class="num">Duplicate</th><th class="num">Invalid</th><th class="num">Skipped</th><th>When (UTC)</th></tr></thead>
+      <tbody>{% for b in batches %}<tr><td>{{ b.filename }}{% if b.is_demo %} <span class="chip chip--demo">Demo</span>{% endif %}</td><td class="num">{{ b.rows_imported }}</td><td class="num">{{ b.rows_duplicate }}</td><td class="num">{{ b.rows_invalid }}</td><td class="num">{{ b.rows_skipped }}</td><td class="small">{{ b.created_at.strftime('%Y-%m-%d %H:%M') }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+    {% else %}<p class="muted">No imports yet.</p>{% endif %}
+  </section>
+</div>
+
+<section class="panel u-mt">
+  <h2>Delete all job postings</h2>
+  <p>Removes every imported and demo posting with its extracted skills. Your profile and tracked applications are kept.</p>
+  <form method="post" action="{{ url_for('settings.clear_jobs') }}" class="row" data-confirm="Delete ALL job postings? This cannot be undone." novalidate>
+    {{ clear_form.hidden_tag() }}
+    <div>{{ clear_form.confirm(placeholder='Type DELETE', autocomplete='off') }}{% for e in clear_form.confirm.errors %}<div class="field-error">{{ e }}</div>{% endfor %}</div>
+    <button class="btn btn--danger" type="submit">Delete all postings</button>
+  </form>
+</section>
+{% endblock %}

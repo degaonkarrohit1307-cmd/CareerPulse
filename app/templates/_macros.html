@@ -1,0 +1,70 @@
+{% macro chart(cfg, label, size='') %}
+  <div class="chart-box {{ size }}"><canvas role="img" aria-label="{{ label }}" data-chart='{{ cfg|tojson }}'></canvas></div>
+{% endmacro %}
+
+{% macro empty(title, text) %}
+  <div class="empty"><h2>{{ title }}</h2><p>{{ text }}</p>{{ caller() if caller else '' }}</div>
+{% endmacro %}
+
+{% macro field(f, hint=None) %}
+  <div class="field">
+    <label for="{{ f.id }}">{{ f.label.text }}</label>
+    {{ f(**kwargs) }}
+    {% if hint %}<div class="hint">{{ hint }}</div>{% elif f.description %}<div class="hint">{{ f.description }}</div>{% endif %}
+    {% for e in f.errors %}<div class="field-error">{{ e }}</div>{% endfor %}
+  </div>
+{% endmacro %}
+
+{% macro skill_chips(names, limit=6) %}
+  <div class="chips">
+    {% for n in names[:limit] %}<span class="chip">{{ n }}</span>{% endfor %}
+    {% if names|length > limit %}<span class="chip chip--blue">+{{ names|length - limit }}</span>{% endif %}
+    {% if not names %}<span class="muted small">none extracted</span>{% endif %}
+  </div>
+{% endmacro %}
+
+{% macro status_chip(status) %}<span class="chip chip--status-{{ status }}">{{ status }}</span>{% endmacro %}
+
+{% macro sample(n, noun='posting') %}<p class="sample">Based on {{ n }} {{ noun }}{{ '' if n == 1 else 's' }}.</p>{% endmacro %}
+
+{% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
+
+{% macro pager(p, endpoint, args) %}
+  {% if p.pages > 1 %}
+  <nav class="pager" aria-label="Pagination">
+    {% if p.has_prev %}<a class="btn btn--ghost btn--small" href="{{ url_for(endpoint, page=p.prev_num, **args) }}">Previous</a>{% endif %}
+    <span class="muted small">Page {{ p.page }} of {{ p.pages }}</span>
+    {% if p.has_next %}<a class="btn btn--ghost btn--small" href="{{ url_for(endpoint, page=p.next_num, **args) }}">Next</a>{% endif %}
+  </nav>
+  {% endif %}
+{% endmacro %}
+
+{% macro select_filter(name, label, values, current, all_label='All', counted=True, autosubmit=False) %}
+  <div>
+    <label for="f-{{ name }}">{{ label }}</label>
+    <select id="f-{{ name }}" name="{{ name }}" {% if autosubmit %}data-autosubmit{% endif %}>
+      <option value="">{{ all_label }}</option>
+      {% for item in values %}
+        {% set v = item[0] if counted else item %}
+        <option value="{{ v }}" {% if v == current %}selected{% endif %}>{{ v }}{% if counted %} ({{ item[1] }}){% endif %}</option>
+      {% endfor %}
+    </select>
+  </div>
+{% endmacro %}
+
+{% macro filter_bar(filters, options, action) %}
+  <form class="filters panel" method="get" action="{{ action }}">
+    {{ select_filter('role', 'Role', options.roles, filters.role) }}
+    {{ select_filter('location', 'Location', options.locations, filters.location) }}
+    {{ select_filter('experience', 'Experience', options.experience, filters.experience) }}
+    {{ select_filter('employment', 'Employment type', options.employment, filters.employment) }}
+    <div><label for="f-source">Data source</label>
+      <select id="f-source" name="source"><option value="">All data</option>
+        <option value="real" {% if filters.source == 'real' %}selected{% endif %}>My imports only</option>
+        <option value="demo" {% if filters.source == 'demo' %}selected{% endif %}>Synthetic demo only</option></select></div>
+    <button class="btn" type="submit">Apply</button>
+    {% if filters.active %}<a class="btn btn--ghost" href="{{ action }}">Clear</a>{% endif %}
+  </form>
+{% endmacro %}
+
+{% macro optional_chip(is_optional) %}{% if is_optional %}<span class="chip">nice to have</span>{% endif %}{% endmacro %}

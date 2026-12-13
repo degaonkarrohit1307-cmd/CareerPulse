@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% from "_macros.html" import chart, empty, csrf, sample, filter_bar, skill_chips %}
+{% set page_title = 'Dashboard' %}
+{% block content %}
+<div class="page-head"><h1>Dashboard</h1></div>
+{% if d.total_jobs == 0 and not filters.active %}
+  {% call empty('No job postings yet', 'Import a CSV of job postings, or load the clearly labelled synthetic demo dataset to explore the app.') %}
+    <div class="row u-center">
+      <a class="btn" href="{{ url_for('settings.index') }}">Import a CSV</a>
+      <form method="post" action="{{ url_for('settings.load_demo') }}">{{ csrf() }}<button class="btn btn--ghost" type="submit" data-loading="Loading…">Load demo data</button></form>
+    </div>
+  {% endcall %}
+{% else %}
+  {{ filter_bar(filters, options, url_for('dashboard.index')) }}
+  {% if d.total_jobs == 0 %}
+    {% call empty('No postings match these filters', 'Clear a filter to see more.') %}<a class="btn btn--ghost" href="{{ url_for('dashboard.index') }}">Clear filters</a>{% endcall %}
+  {% else %}
+  <p class="lede">
+    {{ 'These filters select' if filters.active else 'This dataset has' }} <b>{{ d.total_jobs }}</b> posting{{ '' if d.total_jobs == 1 else 's' }} from <b>{{ d.unique_companies }}</b> compan{{ 'y' if d.unique_companies == 1 else 'ies' }}.
+    {% if d.skills['items'] %}<b>{{ d.skills['items'][0].skill }}</b> is the most requested skill, required in <b>{{ d.skills['items'][0].pct }}%</b> of them.{% else %}No skills could be extracted yet.{% endif %}
+  </p>
+  {% if d.is_all_demo %}<p class="sample">All of these postings are synthetic demonstration data.</p>{% elif d.is_mixed %}<p class="sample">{{ d.demo_jobs }} synthetic demo and {{ d.real_jobs }} imported postings are mixed here; use “Data source” to separate them.</p>{% endif %}
+
+  <div class="figures">
+    <div class="figure"><span class="v">{{ d.total_jobs }}</span><span class="l">Job postings</span></div>
+    <div class="figure"><span class="v">{{ d.unique_companies }}</span><span class="l">Unique companies</span></div>
+    <div class="figure"><span class="v">{{ d.with_skills }}</span><span class="l">Postings with required skills found</span></div>
+    <div class="figure"><span class="v">{{ d.distinct_skills }}</span><span class="l">Distinct required skills</span></div>
+  </div>
+
+  <div class="grid grid-main">
+    <section class="panel">
+      <div class="panel-head"><h2>Most requested skills</h2><a class="small" href="{{ url_for('skills.intelligence', **filters.as_args()) }}">Explore in Skill Intelligence</a></div>
+      {{ chart(charts.skills, 'Bar chart of the most requested skills', 'chart-box--tall') }}
+      {{ sample(d.total_jobs) }}<p class="sample">Click a bar to list those postings. “Required” excludes skills marked nice-to-have.</p>
+    </section>
+    <section class="panel">
+      <h2>Experience levels</h2>
+      {{ chart(charts.experience, 'Doughnut chart of experience levels', 'chart-box--short') }}
+      <ul class="bar-list u-mt-s">
+        {% for e in d.experience %}<li><span>{{ e.name }}</span><span class="meter"><span data-width="{{ e.pct }}"></span></span><span class="num small">{{ e.count }} · {{ e.pct }}%</span></li>{% endfor %}
+      </ul>
+    </section>
+  </div>
+
+  <div class="grid grid-2 u-mt">
+    <section class="panel"><h2>Most common job roles</h2>
+      {{ chart(charts.roles, 'Bar chart of job roles', 'chart-box--short') }}
+      <p class="sample">Roles are assigned from job titles by keyword rules.</p></section>
+    <section class="panel"><h2>Top hiring locations</h2>
+      {% if d.locations %}{{ chart(charts.locations, 'Bar chart of locations', 'chart-box--short') }}
+        <p class="sample">Within this dataset only{% if d.locations_unknown %}; {{ d.locations_unknown }} posting(s) have no location{% endif %}.</p>
+      {% else %}<p class="muted">None of these postings include a location.</p>{% endif %}</section>
+  </div>
+
+  <div class="grid grid-2 u-mt">
+    <section class="panel"><h2>Employment types</h2>
+      {{ chart(charts.employment, 'Doughnut chart of employment types', 'chart-box--short') }}
+      <p class="sample">“Not specified” means the CSV had no recognisable type.</p></section>
+    <section class="panel"><h2>Postings per month</h2>
+      {% if d.trend['labels'] %}
+        {{ chart(charts.trend, 'Line chart of postings per month', 'chart-box--short') }}
+        <p class="sample">{{ d.trend['n_dated'] }} of {{ d.total_jobs }} postings have a valid posting date.{% if d.demo_jobs %} Demo dates are generated, so demo curves are not real trends.{% endif %}</p>
+      {% else %}<p class="muted">No posting has a valid date, so no monthly trend can be shown. Add a <code>posting_date</code> column (e.g. 2026-03-15).</p>{% endif %}</section>
+  </div>
+
+  <section class="panel u-mt">
+    <div class="panel-head"><h2>Skills you are missing most often</h2><a class="small" href="{{ url_for('matcher.career_matcher') }}">Career Matcher</a></div>
+    {% if gap %}
+      {% if gap.missing %}
+        <ul class="bar-list">{% for g in gap.missing[:8] %}<li><span>{{ g.skill }}</span><span class="meter"><span data-width="{{ g.pct }}"></span></span><span class="num small">{{ g.count }} of {{ gap.n_jobs }} · {{ g.pct }}%</span></li>{% endfor %}</ul>
+        <p class="sample">Pool: {{ gap.n_jobs }} posting(s){% if gap.roles %} in {{ gap.roles|join(', ') }}{% endif %}, all data (dashboard filters do not apply here).</p>
+      {% else %}<p class="muted">Your profile covers every required skill in the pool.</p>{% endif %}
+    {% else %}<p class="muted">Create a profile in Career Matcher to see which requested skills you are missing.</p>{% endif %}
+  </section>
+  {% endif %}
+{% endif %}
+{% endblock %}

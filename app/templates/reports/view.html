@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "_macros.html" import empty, filter_bar %}
+{% set page_title = report.title %}
+{% block content %}
+<p class="small"><a href="{{ url_for('reports.index') }}">&larr; All reports</a></p>
+<div class="page-head row row--between"><div><h1>{{ report.title }}</h1><p>{{ description }}</p></div>
+  <a class="btn" href="{{ url_for('reports.download', slug=slug, **request.args.to_dict()) }}">Download CSV</a></div>
+{% if job_filtered %}{{ filter_bar(filters, options, url_for('reports.view', slug=slug)) }}{% endif %}
+{% if app_report %}
+<form class="filters panel" method="get" action="{{ url_for('reports.view', slug=slug) }}">
+  <div class="u-flex2"><label for="q">Search</label><input id="q" type="search" name="q" value="{{ q }}" maxlength="100" placeholder="Company, title or notes"></div>
+  <div><label for="status">Status</label><select id="status" name="status"><option value="">All statuses</option>{% for s in statuses %}<option value="{{ s }}" {% if s == status %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></div>
+  <button class="btn" type="submit">Apply</button>{% if q or status %}<a class="btn btn--ghost" href="{{ url_for('reports.view', slug=slug) }}">Clear</a>{% endif %}
+</form>
+{% endif %}
+{% for n in report.notes %}<p class="muted">{{ n }}</p>{% endfor %}
+{% if report.rows %}
+<div class="table-wrap"><table>
+  <thead><tr>{% for c in report.columns %}<th>{{ c }}</th>{% endfor %}</tr></thead>
+  <tbody>{% for row in report.rows %}<tr>{% for cell in row %}<td {% if cell is number %}class="num"{% endif %}>{{ cell }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+</table></div>
+{% else %}
+  {% call empty('This report has no rows', 'Import postings, create a profile, or add applications, depending on the report.') %}<a class="btn btn--ghost" href="{{ url_for('settings.index') }}">Data import</a>{% endcall %}
+{% endif %}
+{% endblock %}

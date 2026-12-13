@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field, empty %}
+{% set page_title = 'Career Matcher' %}
+{% block content %}
+<div class="page-head">
+  <h1>Career Matcher</h1>
+  <p>Compare your skills with the skills extracted from each posting. Two separate scores are shown: <strong>skill coverage</strong> (how many of the posting's required skills you have) and <strong>text similarity</strong> (word overlap between your profile and the description). Neither is a hiring probability.</p>
+</div>
+
+<details class="panel" {% if not profile or form.errors %}open{% endif %}>
+  <summary><strong>{{ 'Edit your profile' if profile else 'Create your profile' }}</strong></summary>
+  <form method="post" action="{{ url_for('matcher.career_matcher') }}" class="u-mt-xs" novalidate>
+    {{ form.hidden_tag() }}
+    <div class="grid grid-2">
+      <div>
+        {{ field(form.name) }}
+        {{ field(form.skills, rows=4, placeholder='Python, SQL, Pandas, Power BI, scikit-learn') }}
+        <p class="hint small muted">{{ dictionary_size }} skills (plus aliases like “sklearn”) are recognised; anything else is kept as a custom skill.</p>
+      </div>
+      <div>
+        {{ field(form.roles, size=6) }}
+        {{ field(form.location, placeholder='e.g. Pune or Remote') }}
+        {{ field(form.experience) }}
+        <div class="field"><label class="check">{{ form.only_preferences() }} {{ form.only_preferences.label.text }}</label></div>
+      </div>
+    </div>
+    <button class="btn" type="submit" data-loading="Ranking…">{{ form.submit.label.text }}</button>
+  </form>
+</details>
+
+{% if not profile or not profile.skill_names %}
+  <div class="u-mt">{% call empty('No profile yet', 'Enter your skills above and save. CareerPulse will rank your imported postings by how many of their required skills you already have.') %}{% endcall %}</div>
+{% elif total_job_count == 0 %}
+  <div class="u-mt">{% call empty('No postings to match against', 'Import job postings or load the demo data first.') %}<a class="btn" href="{{ url_for('settings.index') }}">Go to data import</a>{% endcall %}</div>
+{% elif summary %}
+  <p class="muted u-mt">
+    Profile: <strong>{{ profile.skill_names|length }}</strong> skill{{ '' if profile.skill_names|length == 1 else 's' }}.
+    {{ summary.considered }} of {{ summary.total_jobs }} postings have required skills and were scored.
+    {% if summary.skipped_no_skills %}{{ summary.skipped_no_skills }} have none, so coverage cannot be calculated for them.{% endif %}
+    {% if summary.filtered_out %}{{ summary.filtered_out }} were hidden by your preference filter.{% endif %}
+    {% if summary.results|length > limit %}Showing the top {{ limit }} of {{ summary.results|length }}.{% endif %}
+  </p>
+
+  <div class="grid grid-main">
+    <section>
+      <h2>Best-covered postings</h2>
+      {% if not shown %}{% call empty('No postings to show', 'Nothing could be scored or nothing matched the preference filter. Untick the filter or import postings that list skills.') %}{% endcall %}{% endif %}
+      {% for r in shown %}
+      <article class="match">
+        <h3><a href="{{ url_for('jobs.detail', job_id=r.job.id) }}">{{ r.job.title }}</a></h3>
+        <div class="muted small">{{ r.job.company }} · {{ r.job.location or 'Location not specified' }} · {{ r.job.experience_level }}{% if r.job.is_demo %} <span class="chip chip--demo">Demo</span>{% endif %}</div>
+        <div class="scores">
+          <div><div class="score-label"><span>Skill coverage (required skills)</span><b>{{ r.coverage_pct }}%</b></div><div class="meter meter--ok"><span data-width="{{ r.coverage_pct }}"></span></div></div>
+          <div><div class="score-label"><span>Text similarity</span><b>{{ (r.similarity_pct ~ '%') if r.similarity_pct is not none else 'n/a' }}</b></div><div class="meter"><span data-width="{{ r.similarity_pct or 0 }}"></span></div></div>
+        </div>
+        <div class="chips">
+          {% for s in r.matched %}<span class="chip chip--ok">&check; {{ s }}</span>{% endfor %}
+          {% for s in r.missing %}<span class="chip chip--miss">Missing: {{ s }}</span>{% endfor %}
+          {% for s in r.optional %}<span class="chip {{ 'chip--ok' if s in r.optional_matched else '' }}">Nice to have: {{ s }}</span>{% endfor %}
+        </div>
+        {% if r.role_match is not none or r.location_match is not none or r.experience_match is not none %}
+        <p class="small muted u-mt-xs">
+          {% if r.role_match is not none %}Role {{ 'matches' if r.role_match else 'differs' }} · {% endif %}
+          {% if r.location_match is not none %}Location {{ 'matches' if r.location_match else 'differs' }} · {% endif %}
+          {% if r.experience_match is not none %}Level {{ 'matches' if r.experience_match else 'differs' }}{% endif %}
+        </p>{% endif %}
+        <details class="why u-mt-xs"><summary>Why this score?</summary><p>{{ r.explanation }}</p></details>
+      </article>
+      {% endfor %}
+    </section>
+
+    <aside class="stack">
+      <section class="panel">
+        <h2>Your skill gap</h2>
+        <p class="sample">Pool: {{ gap.n_jobs }} posting{{ '' if gap.n_jobs == 1 else 's' }}{% if gap.roles %} in {{ gap.roles|join(', ') }}{% else %} (all roles; choose preferred roles to narrow this){% endif %}.</p>
+        {% if gap.missing %}
+          <h3 class="u-mt-xs">Most requested skills you don't list</h3>
+          <ul class="bar-list">{% for g in gap.missing[:10] %}<li><span>{{ g.skill }}</span><span class="meter"><span data-width="{{ g.pct }}"></span></span><span class="num small">{{ g.pct }}%</span></li>{% endfor %}</ul>
+          <p class="u-mt-xs"><a class="btn btn--ghost btn--small" href="{{ url_for('reports.download', slug='skill-gap') }}">Download full gap report (CSV)</a></p>
+        {% elif gap.n_jobs %}<p>You list every required skill that appears in this pool.</p>{% else %}<p class="muted">No postings in your preferred roles yet.</p>{% endif %}
+      </section>
+      <section class="panel">
+        <h3>How to read the scores</h3>
+        <p class="small"><strong>Skill coverage</strong> = required skills you have ÷ required skills extracted from the posting. Nice-to-have skills are shown but not counted. It depends on extraction quality: skills missing from the dictionary are not counted.</p>
+        <p class="small"><strong>Text similarity</strong> = TF-IDF cosine similarity between your skills/roles and the posting text. It measures shared words, not meaning, so it is usually low and only useful for comparing postings with each other. It is “n/a” when a posting has no description.</p>
+        <p class="small muted">Postings are ranked by coverage, then similarity. Preferences are shown as labels, not hidden weights.</p>
+      </section>
+    </aside>
+  </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf %}
+{% set page_title = 'Account' %}
+{% block content %}
+<div class="page-head"><h1>Account</h1><p>Signed in as <strong>{{ current_user.email }}</strong>.</p></div>
+<section class="panel u-narrow">
+  <h2>API access</h2>
+  <p>Scripts can call the REST API under <code>/api/v1</code> with a personal bearer token. The token only grants access to <em>your</em> data.</p>
+  {% if new_token %}
+    <div class="flash flash--success"><span>Copy this token now. It is shown only once: <code>{{ new_token }}</code></span></div>
+  {% endif %}
+  <div class="row">
+    <form method="post" action="{{ url_for('auth.create_token') }}" {% if has_token %}data-confirm="Generate a new token? The current one stops working."{% endif %}>{{ csrf() }}
+      <button class="btn" type="submit">{{ 'Regenerate token' if has_token else 'Generate API token' }}</button></form>
+    {% if has_token %}<form method="post" action="{{ url_for('auth.revoke_token') }}" data-confirm="Revoke the API token?">{{ csrf() }}<button class="btn btn--danger" type="submit">Revoke token</button></form>{% endif %}
+  </div>
+  <p class="sample u-mt-xs">Example: <code>curl -H "Authorization: Bearer &lt;token&gt;" {{ request.host_url }}api/v1/jobs</code></p>
+</section>
+{% endblock %}

@@ -1,0 +1,403 @@
+job_title,company,location,job_description,required_skills,experience_level,employment_type,salary_range,posting_date,source_url,data_label
+Data Analyst,Tidewater Logistics Software,"Delhi NCR, India","[SYNTHETIC DEMO POSTING] We value clear thinking and well-documented work.
+
+Responsibilities:
+- Build weekly KPI reports and dashboards
+- Clean and validate data before analysis
+- Present findings to non-technical stakeholders
+
+Requirements: 0-2 years of experience. Hands-on knowledge of SQL, Excel, Python, Power BI and Data Visualization. Nice to have: MySQL, Pandas.
+
+This posting is fictional and was generated for demonstrating CareerPulse.",,Entry Level,Full-time,INR 6-10 LPA,2026-10-25,https://example.com/synthetic-demo/job-001,SYNTHETIC DEMONSTRATION DATA - not a real vacancy
+Junior Data Analyst,Redwood Learning Systems,Singapore,"[SYNTHETIC DEMO POSTING] This role sits between business stakeholders and the technology team.
+
+Responsibilities:
+- Build weekly KPI reports and dashboards
+- Present findings to non-technical stakeholders
+- Clean and validate data before analysis
+
+Requirements: 0-2 years of experience. Hands-on knowledge of SQL, Excel, Python, MySQL and A/B testing. Nice to have: statistical analysis, Power BI.
+
+This posting is fictional and was generated for demonstrating CareerPulse.","SQL, Excel, Python, MySQL, A/B testing",Entry Level,Full-time,"USD 80,000 - 110,000",2026-08-29,https://example.com/synthetic-demo/job-002,SYNTHETIC DEMONSTRATION DATA - not a real vacancy
+Senior Data Analyst,Kestrel Data Labs,"Delhi NCR, India","[SYNTHETIC DEMO POSTING] We value clear thinking and well-documented work.
+
+Responsibilities:
+- Clean and validate data before analysis
+- Build weekly KPI reports and dashboards
+- Present findings to non-technical stakeholders
+
+Requirements: 6+ years of experience. Hands-on knowledge of SQL, Excel, Python, A/B testing, Data Visualization, PowerBI and Pandas. Nice to have: MySQL, statistics.
+
+This posting is fictional and was generated for demonstrating CareerPulse.
+Note: we use Java services elsewhere, but this team does not use JavaScript frameworks.",,Senior,Full-time,INR 22-35 LPA,2026-06-24,https://example.com/synthetic-demo/job-003,SYNTHETIC DEMONSTRATION DATA - not a real vacancy
+Marketing Data Analyst,Pinecrest Insights,Singapore,"[SYNTHETIC DEMO POSTING] Join a small team that turns messy operational data into decisions.
+
+Responsibilities:
+- Present findings to non-technical stakeholders
+- Build weekly KPI reports and dashboards
+- Write SQL queries to answer business questions
+
+Requirements: 6+ years of experience. Hands-on knowledge of SQL, Excel, Python, MySQL and Tableau. Nice to have: Pandas, A/B testing.
+
+This posting is fictional and was generated for demonstrating CareerPulse.","SQL, Excel, Python, MySQL, Tableau",Senior,Full-time,"EUR 55,000 - 75,000",2026-10-02,https://example.com/synthetic-demo/job-004,SYNTHETIC DEMONSTRATION DATA - not a real vacancy
+Data Analyst,Zephyr Media Metrics,"Delhi NCR, India","[SYNTHETIC DEMO POSTING] This role sits between business stakeholders and the technology team.
+
+Responsibilities:
+- Build weekly KPI reports and dashboards
+- Clean and validate data before analysis
+- Present findings to non-technical stakeholders
+
+Requirements: 0-2 years of experience. Hands-on knowledge of SQL, Excel, Python, PowerBI and MySQL. Nice to have: Pandas, A/B testing.
+
+This posting is fictional and was generated for demonstrating CareerPulse.",,Entry Level,Full-time,,2026-10-12,https://example.com/synthetic-demo/job-005,SYNTHETIC DEMONSTRATION DATA - not a real vacancy
+Junior Data Analyst,BlueFern Systems,Singapore,"[SYNTHETIC DEMO POSTING] Join a small team that turns messy operational data into decisions.
+
+Responsibilities:
+- Clean and validate data before analysis
+- Build weekly KPI reports and dashboards
+- Write SQL queries to answer business questions
+
+Requirements: 0-2 years of experience. Hands-on knowledge of SQL, Excel, Python, Pandas, Power BI, A/B testing and statistics. Nice to have: Tableau, Data Visualization.
+
+This posting is fictional and was generated for demonstrating CareerPulse.","SQL, Excel, Python, Pandas, Power BI, A/B testing, Statistics",Entry Level,Full-time,"USD 80,000 - 110,000",2026-09-17,https://example.com/synthetic-demo/job-006,SYNTHETIC DEMONSTRATION DATA - not a real vacancy
+BI Analyst,Vantage Loop Labs,Singapore,"[SYNTHETIC DEMO POSTING] We value clear thinking and well-documented work.
+
+Responsibilities:
+- Model data for self-service reporting
+- Design interactive dashboards
+- Automate recurring reports
+
+Requirements: 3-5 years of experience. Hands-on knowledge of SQL, PowerBI, ETL and Azure. Nice to have: DAX, Tableau.
+
+This posting is fictional and was generated for demonstrating CareerPulse.",,Mid Level,Full-time,"USD 80,000 - 110,000",2026-11-06,https://example.com/synthetic-demo/job-007,SYNTHETIC DEMONSTRATION DATA - not a real vacancy
+Power BI Developer,Granite Peak Software,"Delhi NCR, India","[SYNTHETIC DEMO POSTING] We are growing our data function and need someone hands-on.
+
+Responsibilities:
+- Automate recurring reports
+- Design interactive dashboards
+- Model data for self-service reporting
+
+Requirements: 3-5 years of experience. Hands-on knowledge of SQL, PowerBI, Excel, Azure, DAX and ETL. Nice to have: SQL Server, Tableau.
+
+This posting is fictional and was generated for demonstrating CareerPulse.","SQL, Power BI, Excel, Azure, DAX, ETL",Mid Level,Full-time,INR 6-10 LPA,2026-11-19,https://example.com/synthetic-demo/job-008,SYNTHETIC DEMONSTRATION DATA - not a real vacancy
+Business Intelligence Analyst,Orchid Cloudworks,Singapore,"[SYNTHETIC DEMO POSTING] This role sits between business stakeholders and the technology team.
+
+Responsibilities:
+- Design interactive dashboards
+- Automate recurring reports
+- Model data for self-service reporting
+
+Requirements: 6+ years of experience. Hands-on knowledge of SQL, Power BI, Tableau and Data Warehousing. Nice to have: Azure, Excel.
+
+This posting is fictional and was generated for demonstrating CareerPulse.",,Senior,Full-time,"SGD 70,000 - 95,000",2026-08-23,https://example.com/synthetic-demo/job-009,SYNTHETIC DEMONSTRATION DATA - not a real vacancy
+Reporting Analyst,Copperleaf Commerce,"Delhi NCR, India","[SYNTHETIC DEMO POSTING] We are growing our data function and need someone hands-on.
+
+Responsibilities:
+- Design interactive dashboards
+- Automate recurring reports
+- Model data for self-service reporting
+
+Requirements: 0-2 years of experience. Hands-on knowledge of SQL, Power BI, Excel, ETL, Azure and Data Warehousing. Nice to have: SQL Server, Tableau.
+
+This posting is fictional and was generated for demonstrating CareerPulse.","SQL, Power BI, Excel, ETL, Azure, Data Warehousing",Entry Level,Full-time,,2026-06-09,https://example.com/synthetic-demo/job-010,SYNTHETIC DEMONSTRATION DATA - not a real vacancy
+Data Scientist,Ember Fintech Works,Remote (Global),"[SYNTHETIC DEMO POSTING] Join a small team that turns messy operational data into decisions.
+
+Responsibilities:
+- Work with engineers to deploy models
+- Run experiments and interpret results
+- Translate model output into recommendations
+
+Requirements: 3-5 years of experience. Hands-on knowledge of Python, ML, SQL, Regression, feature engineering, NumPy and Pandas. Nice to have: version control, Classification.
+
+This posting is fictional and was generated for demonstrating CareerPulse.
+Our R&D group sits next door, and we love a good team lunch.",,Mid Level,Full-time,"GBP 45,000 - 60,000",2026-10-15,https://example.com/synthetic-demo/job-011,SYNTHETIC DEMONSTRATION DATA - not a real vacancy
+Junior Data Scientist,Quillstone Retail Tech,"Mumbai, India","[SYNTHETIC DEMO POSTING] Join a small team that turns messy operational data into decisions.
+
+Responsibilities:
+- Translate model output into recommendations
+- Develop and evaluate predictive models
+- Work with engineers to deploy models
+
+Requirements: 0-2 years of experience. Hands-on knowledge of Python, ML, SQL, NumPy, statistics and time-series analysis. Nice to have: Classification, sklearn.
+
+This posting is fictional and was generated for demonstrating CareerPulse.","Python, Machine Learning, SQL, NumPy, Statistics, Time series",Entry Level,Full-time,INR 4-7 LPA,2026-07-30,https://example.com/synthetic-demo/job-012,SYNTHETIC DEMONSTRATION DATA - not a real vacancy
+Senior Data Scientist,Northgate Mobility,Remote (Global),"[SYNTHETIC DEMO POSTING] We value clear thinking and well-documented work.
+
+Responsibilities:
+- Run experiments and interpret results
+- Translate model output into recommendations
+- Work with engineers to deploy models
+
+Requirements: 6+ years of experience. Hands-on knowledge of Python, machine learning, SQL, Git, feature engineering, Regression and scikit-learn. Nice to have: Deep Learning, Classification.
+
+This posting is fictional and was generated for demonstrating CareerPulse.",,Senior,Full-time,"SGD 70,000 - 95,000",2026-10-23,https://example.com/synthetic-demo/job-013,SYNTHETIC DEMONSTRATION DATA - not a real vacancy
+Applied Data Scientist,Willow Bay Analytics,"Mumbai, India","[SYNTHETIC DEMO POSTING] You will work closely with product and engineering to ship work that is used every week.
+
+Responsibilities:
+- Develop and evaluate predictive models
+- Run experiments and interpret results
+- Translate model output into recommendations
+
+Requirements: 3-5 years of experience. Hands-on knowledge of Python, machine learning, SQL, Pandas and feature engineering. Nice to have: Deep Learning, Regression.
+
+This posting is fictional and was generated for demonstrating CareerPulse.","Python, Machine Learning, SQL, Pandas, Feature engineering",Mid Level,Full-time,INR 9-15 LPA,2026-07-12,https://example.com/synthetic-demo/job-014,SYNTHETIC DEMONSTRATION DATA - not a real vacancy
+Data Scientist - Forecasting,Harborlight Finance Tech,Remote (Global),"[SYNTHETIC DEMO POSTING] We value clear thinking and well-documented work.
+
+Responsibilities:
+- Translate model output into recommendations
+- Run experiments and interpret results
+- Work with engineers to deploy models
+
+Requirements: 3-5 years of experience. Hands-on knowledge of Python, ML, SQL, scikit-learn and Classification. Nice to have: NumPy, Pandas.
+
+This posting is fictional and was generated for demonstrating CareerPulse.",,Mid Level,Full-time,,2026-11-03,https://example.com/synthetic-demo/job-015,SYNTHETIC DEMONSTRATION DATA - not a real vacancy
+Lead Data Scientist,Sable & Finch Consulting,"Mumbai, India","[SYNTHETIC DEMO POSTING] You will work closely with product and engineering to ship work that is used every week.
+
+Responsibilities:
+- Develop and evaluate predictive models
+- Translate model output into recommendations
+- Run experiments and interpret results
+
+Requirements: 9+ years of experience. Hands-on knowledge of Python, machine learning, SQL, feature engineering, Classification and Deep Learning. Nice to have: NumPy, Git.
+
+This posting is fictional and was generated for demonstrating CareerPulse.","Python, Machine Learning, SQL, Feature engineering, Classification, Deep Learning",Lead / Principal,Full-time,INR 22-35 LPA,2026-06-07,https://example.com/synthetic-demo/job-016,SYNTHETIC DEMONSTRATION DATA - not a real vacancy
+Machine Learning Engineer,Cobalt Harvest AgriTech,"Mumbai, India","[SYNTHETIC DEMO POSTING] We value clear thinking and well-documented work.
+
+Responsibilities:
+- Productionise models as services
+- Optimise inference cost and latency
+- Monitor model performance in production
+
+Requirements: 3-5 years of experience. Hands-on knowledge of Python, machine learning, Docker, TensorFlow and Amazon Web Services. Nice to have: Deep Learning, PyTorch.
+
+This posting is fictional and was generated for demonstrating CareerPulse.",,Mid Level,Full-time,INR 9-15 LPA,2026-10-12,https://example.com/synthetic-demo/job-017,SYNTHETIC DEMONSTRATION DATA - not a real vacancy
+ML Engineer,Mosaic Health Informatics,Remote (Global),"[SYNTHETIC DEMO POSTING] We value clear thinking and well-documented work.
+
+Responsibilities:
+- Build training and evaluation pipelines
+- Monitor model performance in production
+- Productionise models as services
+
+Requirements: 3-5 years of experience. Hands-on knowledge of Python, ML, Docker, Deep Learning and Kubernetes. Nice to have: Airflow, TensorFlow.
+
+This posting is fictional and was generated for demonstrating CareerPulse.","Python, Machine Learning, Docker, Deep Learning, Kubernetes",Mid Level,Full-time,"EUR 55,000 - 75,000",2026-11-17,https://example.com/synthetic-demo/job-018,SYNTHETIC DEMONSTRATION DATA - not a real vacancy
+Senior Machine Learning Engineer,Aurora Grid Energy,"Mumbai, India","[SYNTHETIC DEMO POSTING] You will work closely with product and engineering to ship work that is used every week.
+
+Responsibilities:
+- Productionise models as services
+- Optimise inference cost and latency
+- Monitor model performance in production
+
+Requirements: 6+ years of experience. Hands-on knowledge of Python, machine learning, Docker, Deep Learning, continuous integration and AWS. Nice to have: TensorFlow, Git.
+
+This posting is fictional and was generated for demonstrating CareerPulse.",,Senior,Full-time,INR 22-35 LPA,2026-11-14,https://example.com/synthetic-demo/job-019,SYNTHETIC DEMONSTRATION DATA - not a real vacancy
+MLOps Engineer,Lumen Ridge Analytics,Remote (Global),"[SYNTHETIC DEMO POSTING] This role sits between business stakeholders and the technology team.
+
+Responsibilities:
+- Build training and evaluation pipelines
+- Optimise inference cost and latency
+- Monitor model performance in production
+
+Requirements: 3-5 years of experience. Hands-on knowledge of Python, ML, Docker, scikit-learn, Kubernetes and CI/CD. Nice to have: Amazon Web Services, Airflow.
+
+This posting is fictional and was generated for demonstrating CareerPulse.","Python, Machine Learning, Docker, Scikit-learn, Kubernetes, CI/CD",Mid Level,Full-time,,2026-09-26,https://example.com/synthetic-demo/job-020,SYNTHETIC DEMONSTRATION DATA - not a real vacancy
+NLP Engineer,Tidewater Logistics Software,"Berlin, Germany","[SYNTHETIC DEMO POSTING] We are growing our data function and need someone hands-on.
+
+Responsibilities:
+- Integrate language models into internal tools
+- Build text-processing and retrieval features
+- Document limitations and failure cases
+
+Requirements: 3-5 years of experience. Hands-on knowledge of Python, NLP, PyTorch, Transformers, Generative AI and Prompt engineering. Nice to have: LangChain, FastAPI.
+
+This posting is fictional and was generated for demonstrating CareerPulse.",,Mid Level,Full-time,"EUR 55,000 - 75,000",2026-06-05,https://example.com/synthetic-demo/job-021,SYNTHETIC DEMONSTRATION DATA - not a real vacancy
+Generative AI Engineer,Redwood Learning Systems,"Hyderabad, India","[SYNTHETIC DEMO POSTING] You will work closely with product and engineering to ship work that is used every week.
+
+Responsibilities:
+- Evaluate model outputs with agreed test sets
+- Build text-processing and retrieval features
+- Document limitations and failure cases
+
+Requirements: 6+ years of experience. Hands-on knowledge of Python, natural language processing, Hugging Face, Prompt engineering and LangChain. Nice to have: Generative AI, Transformers.
+
+This posting is fictional and was generated for demonstrating CareerPulse.","Python, NLP, Hugging Face, Prompt engineering, LangChain",Senior,Contract,INR 22-35 LPA,2026-08-15,https://example.com/synthetic-demo/job-022,SYNTHETIC DEMONSTRATION DATA - not a real vacancy
+LLM Application Developer,Kestrel Data Labs,"Berlin, Germany","[SYNTHETIC DEMO POSTING] You will work closely with product and engineering to ship work that is used every week.
+
+Responsibilities:
+- Evaluate model outputs with agreed test sets
+- Build text-processing and retrieval features
+- Integrate language models into internal tools
+
+Requirements: 0-2 years of experience. Hands-on knowledge of Python, natural language processing, Generative AI, Prompt engineering, Transformers and LLMs. Nice to have: Hugging Face, vector databases.
+
+This posting is fictional and was generated for demonstrating CareerPulse.",,Entry Level,Full-time,"USD 55,000 - 75,000",2026-06-30,https://example.com/synthetic-demo/job-023,SYNTHETIC DEMONSTRATION DATA - not a real vacancy
+Python Backend Developer,Pinecrest Insights,"Pune, India","[SYNTHETIC DEMO POSTING] This role sits between business stakeholders and the technology team.
+
+Responsibilities:
+- Model relational data and write migrations
+- Review code and improve reliability
+- Design and build REST APIs
+
+Requirements: 0-2 years of experience. Hands-on knowledge of Python, REST APIs, SQL, Django, SQLAlchemy and Git. Nice to have: Docker, Pytest.
+
+This posting is fictional and was generated for demonstrating CareerPulse.","Python, REST API, SQL, Django, SQLAlchemy, Git",Entry Level,Contract,INR 6-10 LPA,2026-08-29,https://example.com/synthetic-demo/job-024,SYNTHETIC DEMONSTRATION DATA - not a real vacancy
+Backend Developer,Zephyr Media Metrics,Remote (India),"[SYNTHETIC DEMO POSTING] This role sits between business stakeholders and the technology team.
+
+Responsibilities:
+- Review code and improve reliability
+- Model relational data and write migrations
+- Write tested, maintainable server-side code
+
+Requirements: 3-5 years of experience. Hands-on knowledge of Python, RESTful services, SQL, MySQL, SQLAlchemy and PostgreSQL. Nice to have: FastAPI, Pytest.
+
+This posting is fictional and was generated for demonstrating CareerPulse.",,Mid Level,Full-time,,2026-08-22,https://example.com/synthetic-demo/job-025,SYNTHETIC DEMONSTRATION DATA - not a real vacancy
+Flask Developer,BlueFern Systems,"Pune, India","[SYNTHETIC DEMO POSTING] You will work closely with product and engineering to ship work that is used every week.
+
+Responsibilities:
+- Write tested, maintainable server-side code
+- Review code and improve reliability
+- Model relational data and write migrations
+
+Requirements: 3-5 years of experience. Hands-on knowledge of Python, RESTful services, SQL, Git, Postgres, FastAPI and Redis. Nice to have: Pytest, AWS.
+
+This posting is fictional and was generated for demonstrating CareerPulse.","Python, REST API, SQL, Git, PostgreSQL, FastAPI, Redis",Mid Level,Full-time,INR 6-10 LPA,2026-08-24,https://example.com/synthetic-demo/job-026,SYNTHETIC DEMONSTRATION DATA - not a real vacancy
+Senior Backend Engineer,Vantage Loop Labs,Remote (India),"[SYNTHETIC DEMO POSTING] This role sits between business stakeholders and the technology team.
+
+Responsibilities:
+- Model relational data and write migrations
+- Review code and improve reliability
+- Write tested, maintainable server-side code
+
+Requirements: 6+ years of experience. Hands-on knowledge of Python, RESTful services, SQL, Pytest, Redis and version control. Nice to have: AWS, Flask.
+
+This posting is fictional and was generated for demonstrating CareerPulse.",,Senior,Full-time,INR 14-22 LPA,2026-08-26,https://example.com/synthetic-demo/job-027,SYNTHETIC DEMONSTRATION DATA - not a real vacancy
+Django Developer,Granite Peak Software,"Pune, India","[SYNTHETIC DEMO POSTING] Join a small team that turns messy operational data into decisions.
+
+Responsibilities:
+- Review code and improve reliability
+- Write tested, maintainable server-side code
+- Design and build REST APIs
+
+Requirements: 3-5 years of experience. Hands-on knowledge of Python, RESTful services, SQL, MySQL, FastAPI, Docker and version control. Nice to have: SQLAlchemy, Redis.
+
+This posting is fictional and was generated for demonstrating CareerPulse.","Python, REST API, SQL, MySQL, FastAPI, Docker, Git",Mid Level,Full-time,INR 6-10 LPA,2026-06-10,https://example.com/synthetic-demo/job-028,SYNTHETIC DEMONSTRATION DATA - not a real vacancy
+Java Backend Developer,Orchid Cloudworks,Remote (India),"[SYNTHETIC DEMO POSTING] Join a small team that turns messy operational data into decisions.
+
+Responsibilities:
+- Review code and improve reliability
+- Design and build REST APIs
+- Model relational data and write migrations
+
+Requirements: 3-5 years of experience. Hands-on knowledge of Python, REST APIs, SQL, Django and FastAPI. Nice to have: Redis, Docker.
+
+This posting is fictional and was generated for demonstrating CareerPulse.",,Mid Level,Full-time,INR 9-15 LPA,2026-11-28,https://example.com/synthetic-demo/job-029,SYNTHETIC DEMONSTRATION DATA - not a real vacancy
+Full Stack Developer,Copperleaf Commerce,Remote (India),"[SYNTHETIC DEMO POSTING] This role sits between business stakeholders and the technology team.
+
+Responsibilities:
+- Turn designs into responsive pages
+- Write integration tests for key flows
+- Build features end to end, from database to interface
+
+Requirements: 3-5 years of experience. Hands-on knowledge of JavaScript, HTML, CSS, TypeScript, Node.js, Docker and RESTful services. Nice to have: React, version control.
+
+This posting is fictional and was generated for demonstrating CareerPulse.","JavaScript, HTML, CSS, TypeScript, Node.js, Docker, REST API",Mid Level,Contract,,2026-08-05,https://example.com/synthetic-demo/job-030,SYNTHETIC DEMONSTRATION DATA - not a real vacancy
+Full Stack Python Developer,Ember Fintech Works,"Pune, India","[SYNTHETIC DEMO POSTING] We value clear thinking and well-documented work.
+
+Responsibilities:
+- Turn designs into responsive pages
+- Build features end to end, from database to interface
+- Write integration tests for key flows
+
+Requirements: 0-2 years of experience. Hands-on knowledge of JavaScript, HTML, CSS, Node.js, RESTful services and React. Nice to have: Docker, version control.
+
+This posting is fictional and was generated for demonstrating CareerPulse.",,Entry Level,Full-time,INR 4-7 LPA,2026-09-14,https://example.com/synthetic-demo/job-031,SYNTHETIC DEMONSTRATION DATA - not a real vacancy
+Senior Full Stack Engineer,Quillstone Retail Tech,Remote (India),"[SYNTHETIC DEMO POSTING] Join a small team that turns messy operational data into decisions.
+
+Responsibilities:
+- Write integration tests for key flows
+- Turn designs into responsive pages
+- Build features end to end, from database to interface
+
+Requirements: 6+ years of experience. Hands-on knowledge of JavaScript, HTML, CSS, TypeScript and React. Nice to have: Docker, Node.js.
+
+This posting is fictional and was generated for demonstrating CareerPulse.","JavaScript, HTML, CSS, TypeScript, React",Senior,Contract,INR 14-22 LPA,2026-11-03,https://example.com/synthetic-demo/job-032,SYNTHETIC DEMONSTRATION DATA - not a real vacancy
+Data Engineer,Northgate Mobility,"Berlin, Germany","[SYNTHETIC DEMO POSTING] We value clear thinking and well-documented work.
+
+Responsibilities:
+- Model warehouse tables for analysts
+- Build and monitor batch data pipelines
+- Improve data quality checks
+
+Requirements: 3-5 years of experience. Hands-on knowledge of SQL, Python, ETL, Docker, AWS, Kafka and version control. Nice to have: Data Warehousing, Snowflake.
+
+This posting is fictional and was generated for demonstrating CareerPulse.",,Mid Level,Full-time,"USD 80,000 - 110,000",2026-07-07,https://example.com/synthetic-demo/job-033,SYNTHETIC DEMONSTRATION DATA - not a real vacancy
+Junior Data Engineer,Willow Bay Analytics,"Hyderabad, India","[SYNTHETIC DEMO POSTING] You will work closely with product and engineering to ship work that is used every week.
+
+Responsibilities:
+- Model warehouse tables for analysts
+- Control pipeline cost and run time
+- Improve data quality checks
+
+Requirements: 0-2 years of experience. Hands-on knowledge of SQL, Python, ETL, Amazon Web Services and Apache Spark. Nice to have: Snowflake, Docker.
+
+This posting is fictional and was generated for demonstrating CareerPulse.","SQL, Python, ETL, AWS, Apache Spark",Entry Level,Full-time,INR 4-7 LPA,2026-10-18,https://example.com/synthetic-demo/job-034,SYNTHETIC DEMONSTRATION DATA - not a real vacancy
+Senior Data Engineer,Harborlight Finance Tech,"Berlin, Germany","[SYNTHETIC DEMO POSTING] Join a small team that turns messy operational data into decisions.
+
+Responsibilities:
+- Improve data quality checks
+- Control pipeline cost and run time
+- Model warehouse tables for analysts
+
+Requirements: 6+ years of experience. Hands-on knowledge of SQL, Python, ETL, version control, Apache Spark, Docker and Data Warehousing. Nice to have: Airflow, PostgreSQL.
+
+This posting is fictional and was generated for demonstrating CareerPulse.",,Senior,Full-time,,2026-08-24,https://example.com/synthetic-demo/job-035,SYNTHETIC DEMONSTRATION DATA - not a real vacancy
+Analytics Engineer,Sable & Finch Consulting,"Hyderabad, India","[SYNTHETIC DEMO POSTING] You will work closely with product and engineering to ship work that is used every week.
+
+Responsibilities:
+- Control pipeline cost and run time
+- Model warehouse tables for analysts
+- Improve data quality checks
+
+Requirements: 3-5 years of experience. Hands-on knowledge of SQL, Python, ETL, Azure, Kafka and AWS. Nice to have: Docker, Postgres.
+
+This posting is fictional and was generated for demonstrating CareerPulse.","SQL, Python, ETL, Azure, Kafka, AWS",Mid Level,Full-time,INR 6-10 LPA,2026-11-28,https://example.com/synthetic-demo/job-036,SYNTHETIC DEMONSTRATION DATA - not a real vacancy
+Data Engineer,Cobalt Harvest AgriTech,"Berlin, Germany","[SYNTHETIC DEMO POSTING] You will work closely with product and engineering to ship work that is used every week.
+
+Responsibilities:
+- Model warehouse tables for analysts
+- Control pipeline cost and run time
+- Build and monitor batch data pipelines
+
+Requirements: 3-5 years of experience. Hands-on knowledge of SQL, Python, ETL, Data Warehousing, Amazon Web Services, Airflow and Docker. Nice to have: Azure, Apache Kafka.
+
+This posting is fictional and was generated for demonstrating CareerPulse.",,Mid Level,Full-time,"USD 80,000 - 110,000",2026-10-19,https://example.com/synthetic-demo/job-037,SYNTHETIC DEMONSTRATION DATA - not a real vacancy
+DevOps Engineer,Mosaic Health Informatics,"Toronto, Canada","[SYNTHETIC DEMO POSTING] We value clear thinking and well-documented work.
+
+Responsibilities:
+- Automate infrastructure with code
+- Improve monitoring and alerting
+- Maintain deployment pipelines
+
+Requirements: 3-5 years of experience. Hands-on knowledge of Linux, Docker, CI/CD, Kubernetes and version control. Nice to have: Azure, Terraform.
+
+This posting is fictional and was generated for demonstrating CareerPulse.","Linux, Docker, CI/CD, Kubernetes, Git",Mid Level,Contract,"EUR 55,000 - 75,000",2026-11-26,https://example.com/synthetic-demo/job-038,SYNTHETIC DEMONSTRATION DATA - not a real vacancy
+Cloud Engineer,Aurora Grid Energy,"Chennai, India","[SYNTHETIC DEMO POSTING] We value clear thinking and well-documented work.
+
+Responsibilities:
+- Maintain deployment pipelines
+- Automate infrastructure with code
+- Improve monitoring and alerting
+
+Requirements: 6+ years of experience. Hands-on knowledge of Linux, Docker, CI/CD, version control, AWS and Python. Nice to have: Bash, Azure.
+
+This posting is fictional and was generated for demonstrating CareerPulse.",,Senior,Full-time,INR 22-35 LPA,2026-09-07,https://example.com/synthetic-demo/job-039,SYNTHETIC DEMONSTRATION DATA - not a real vacancy
+Platform Engineer,Lumen Ridge Analytics,"Toronto, Canada","[SYNTHETIC DEMO POSTING] You will work closely with product and engineering to ship work that is used every week.
+
+Responsibilities:
+- Improve monitoring and alerting
+- Maintain deployment pipelines
+- Automate infrastructure with code
+
+Requirements: 3-5 years of experience. Hands-on knowledge of Linux, Docker, continuous integration, version control and AWS. Nice to have: Azure, Bash.
+
+This posting is fictional and was generated for demonstrating CareerPulse.","Linux, Docker, CI/CD, Git, AWS",Mid Level,Full-time,,2026-07-10,https://example.com/synthetic-demo/job-040,SYNTHETIC DEMONSTRATION DATA - not a real vacancy
